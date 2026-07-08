@@ -33,7 +33,7 @@ function loadWrongQuestion(id) {
             <div class="empty-state">
                 <div class="empty-state-icon">🔍</div>
                 <div class="empty-state-text">错题不存在或已被删除</div>
-                <a href="wrong-questions.html" class="btn">返回错题本</a>
+                <a href="../pages/wrong-questions.html" class="btn">返回错题本</a>
             </div>`;
         return;
     }
@@ -173,7 +173,7 @@ function renderDetail() {
     const actionsHtml = `
         <div class="detail-actions">
             <div class="detail-actions-left">
-                <a href="wrong-questions.html" class="btn">← 返回列表</a>
+                <a href="../pages/wrong-questions.html" class="btn">← 返回列表</a>
                 ${getPrevNextHtml()}
             </div>
             <div class="detail-actions-right">
@@ -317,7 +317,7 @@ function deleteWrongQuestion() {
     WrongQuestionStore.remove(currentWQ.id);
     showToast('错题已删除', 'success');
     setTimeout(() => {
-        window.location.href = 'wrong-questions.html';
+        window.location.href = '../pages/wrong-questions.html';
     }, 800);
 }
 
@@ -374,10 +374,10 @@ function getPrevNextHtml() {
 
     let html = '';
     if (currentIndex > 0) {
-        html += `<a href="question-detail.html?id=${allWQ[currentIndex - 1].id}" class="btn">上一题</a>`;
+        html += `<a href="../pages/question-detail.html?id=${allWQ[currentIndex - 1].id}" class="btn">上一题</a>`;
     }
     if (currentIndex < allWQ.length - 1) {
-        html += `<a href="question-detail.html?id=${allWQ[currentIndex + 1].id}" class="btn">下一题</a>`;
+        html += `<a href="../pages/question-detail.html?id=${allWQ[currentIndex + 1].id}" class="btn">下一题</a>`;
     }
     return html;
 }

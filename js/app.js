@@ -176,9 +176,9 @@ function initParticleBackground() {
 // ============================================
 function loadMarkdownFiles() {
     const files = [
-        { file: 'content/data/马原期末重点（严格版）.md', target: 'knowledgeContent' },
-        { file: 'content/data/马原期末重点梳理.md', target: 'reviewContent' },
-        { file: 'content/data/马原简答题.md', target: 'qaContent' }
+        { file: '../content/data/马原期末重点（严格版）.md', target: 'knowledgeContent' },
+        { file: '../content/data/马原期末重点梳理.md', target: 'reviewContent' },
+        { file: '../content/data/马原简答题.md', target: 'qaContent' }
     ];
 
     files.forEach(({ file, target }) => {
@@ -243,7 +243,7 @@ function initQuiz() {
     if (!startBtn || !resetBtn) return;
 
     // 加载题库
-    fetch('questions.json')
+    fetch('../js/questions.json')
         .then(response => response.json())
         .then(data => {
             allQuestions = data;
@@ -654,50 +654,50 @@ const CHAPTERS = [
     {
         id: 1,
         title: '第一章 世界的物质性及发展规律',
-        rawFile: 'content/data/ch1_keys.md',
-        knowledgeFile: 'content/data/马原期末重点梳理.md',
+        rawFile: '../content/data/ch1_keys.md',
+        knowledgeFile: '../content/data/马原期末重点梳理.md',
         knowledgeSection: '第1章'
     },
     {
         id: 2,
         title: '第二章 实践与认识及其发展规律',
-        rawFile: 'content/chapters/第二章_实践与认识及其发展规律.md',
-        knowledgeFile: 'content/data/马原期末重点梳理.md',
+        rawFile: '../content/chapters/第二章_实践与认识及其发展规律.md',
+        knowledgeFile: '../content/data/马原期末重点梳理.md',
         knowledgeSection: '第2章'
     },
     {
         id: 3,
         title: '第三章 人类社会及其发展规律',
-        rawFile: 'content/chapters/第三章_人类社会及其发展规律.md',
-        knowledgeFile: 'content/data/马原期末重点梳理.md',
+        rawFile: '../content/chapters/第三章_人类社会及其发展规律.md',
+        knowledgeFile: '../content/data/马原期末重点梳理.md',
         knowledgeSection: '第3章'
     },
     {
         id: 4,
         title: '第四章 资本主义的本质及规律',
-        rawFile: 'content/chapters/第四章_资本主义的本质及规律.md',
-        knowledgeFile: 'content/data/马原期末重点梳理.md',
+        rawFile: '../content/chapters/第四章_资本主义的本质及规律.md',
+        knowledgeFile: '../content/data/马原期末重点梳理.md',
         knowledgeSection: '第4章'
     },
     {
         id: 5,
         title: '第五章 资本主义的发展及其趋势',
-        rawFile: 'content/chapters/第五章_资本主义的发展及其趋势.md',
-        knowledgeFile: 'content/data/马原期末重点梳理.md',
+        rawFile: '../content/chapters/第五章_资本主义的发展及其趋势.md',
+        knowledgeFile: '../content/data/马原期末重点梳理.md',
         knowledgeSection: '第5章'
     },
     {
         id: 6,
         title: '第六章 社会主义的发展及其规律',
-        rawFile: 'content/chapters/第六章_社会主义的发展及其规律.md',
-        knowledgeFile: 'content/data/马原期末重点（严格版）.md',
+        rawFile: '../content/chapters/第六章_社会主义的发展及其规律.md',
+        knowledgeFile: '../content/data/马原期末重点（严格版）.md',
         knowledgeSection: '第6章'
     },
     {
         id: 7,
         title: '第七章 共产主义崇高理想及其最终实现',
-        rawFile: 'content/chapters/第七章_共产主义崇高理想及其最终实现.md',
-        knowledgeFile: 'content/data/马原期末重点（严格版）.md',
+        rawFile: '../content/chapters/第七章_共产主义崇高理想及其最终实现.md',
+        knowledgeFile: '../content/data/马原期末重点（严格版）.md',
         knowledgeSection: '第7章'
     }
 ];
@@ -1283,7 +1283,7 @@ function initFavorites() {
 
     // 预加载题目数据（如果还未加载）
     if (allQuestions.length === 0) {
-        fetch('questions.json')
+        fetch('../js/questions.json')
             .then(response => response.json())
             .then(data => {
                 allQuestions = data;

@@ -19,7 +19,7 @@ function renderAnalysis() {
                 <div class="analysis-empty-icon">📊</div>
                 <div class="analysis-empty-text">暂无学习数据</div>
                 <div class="analysis-empty-hint">去答题积累错题后，这里会显示详细的学习分析</div>
-                <a href="index.html#quiz" class="btn btn-primary" style="margin-top:24px">去答题</a>
+                <a href="../pages/index.html#quiz" class="btn btn-primary" style="margin-top:24px">去答题</a>
             </div>
         `;
         return;

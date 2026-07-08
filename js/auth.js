@@ -192,7 +192,7 @@ const Auth = (function () {
         if (!isLoggedIn()) {
             const currentPath = window.location.pathname.split('/').pop() || 'index.html';
             sessionStorage.setItem('redirect_after_login', currentPath);
-            window.location.href = 'login.html';
+            window.location.href = '../pages/login.html';
             return false;
         }
         return true;
@@ -205,7 +205,7 @@ const Auth = (function () {
             sessionStorage.removeItem('redirect_after_login');
             window.location.href = redirect;
         } else {
-            window.location.href = 'index.html';
+            window.location.href = '../pages/index.html';
         }
     }
 

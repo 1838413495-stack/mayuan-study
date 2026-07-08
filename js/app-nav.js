@@ -9,11 +9,11 @@ function renderAppNav(activePage = '') {
 
     return `
     <nav class="app-nav">
-        <a href="index.html" class="app-nav-brand">马原</a>
+        <a href="../pages/index.html" class="app-nav-brand">马原</a>
         <div class="app-nav-links">
-            <a href="index.html" class="app-nav-link ${activePage === 'home' ? 'active' : ''}">首页</a>
-            <a href="wrong-questions.html" class="app-nav-link ${activePage === 'wrong' ? 'active' : ''}">错题本</a>
-            <a href="analysis.html" class="app-nav-link ${activePage === 'analysis' ? 'active' : ''}">学习分析</a>
+            <a href="../pages/index.html" class="app-nav-link ${activePage === 'home' ? 'active' : ''}">首页</a>
+            <a href="../pages/wrong-questions.html" class="app-nav-link ${activePage === 'wrong' ? 'active' : ''}">错题本</a>
+            <a href="../pages/analysis.html" class="app-nav-link ${activePage === 'analysis' ? 'active' : ''}">学习分析</a>
         </div>
         <div class="user-menu">
             <span class="user-name">${user.username}</span>
@@ -26,7 +26,7 @@ function renderAppNav(activePage = '') {
 function handleLogout() {
     if (confirm('确定要退出登录吗？')) {
         Auth.logout();
-        window.location.href = 'login.html';
+        window.location.href = '../pages/login.html';
     }
 }
 

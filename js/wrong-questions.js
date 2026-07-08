@@ -81,7 +81,7 @@ function renderWrongQuestions() {
 
         return `
             <div class="wq-card ${needReview ? 'need-review' : ''} ${wq.status === 'mastered' ? 'mastered' : ''}"
-                 onclick="location.href='question-detail.html?id=${wq.id}'">
+                 onclick="location.href='../pages/question-detail.html?id=${wq.id}'">
                 <div class="wq-card-header">
                     <div class="wq-card-meta">
                         <span class="wq-badge wq-badge-chapter">${wq.chapter}</span>
@@ -141,7 +141,7 @@ function initActions() {
             return;
         }
         // 跳转到第一道待复习错题的详情页
-        location.href = `question-detail.html?id=${reviewList[0].id}&mode=review`;
+        location.href = `../pages/question-detail.html?id=${reviewList[0].id}&mode=review`;
     });
 }
 

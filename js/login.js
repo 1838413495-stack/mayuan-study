@@ -5,7 +5,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 已登录则直接跳转主页
     if (Auth.isLoggedIn()) {
-        window.location.href = 'index.html';
+        window.location.href = '../pages/index.html';
         return;
     }
 

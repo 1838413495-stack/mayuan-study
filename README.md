@@ -40,32 +40,39 @@ npx serve .
 
 ```
 mayuan/
-├── index.html              # 主页面（SPA 入口）
-├── login.html              # 登录/注册页
-├── analysis.html           # 学习分析页
-├── question-detail.html    # 题目详情页
-├── wrong-questions.html    # 错题集独立页
-├── style.css               # 全局样式 + 设计系统变量
-├── components.css          # 思维导图 / 阅读器 / 工具栏组件样式
-├── quiz-styles.css         # 选择题模块样式
-├── app-pages.css           # 首页 / 简答题 / 重点速记 样式
-├── login.css               # 登录页样式
-├── analysis.css            # 分析页样式
-├── question-detail.css     # 题目详情页样式
-├── app.js                  # 主应用逻辑 + 路由 + 首页
-├── app-nav.js              # 页面导航与认证控制
-├── auth.js                 # 用户注册/登录/认证
-├── mindmap.js              # 思维导图渲染引擎
-├── data.js                 # 题库数据
-├── questions.json          # 简答题数据
-├── error-analyzer.js       # 错题智能分析
-├── wrong-question-store.js # 错题存储与检索
-├── analysis.js             # 学习分析页逻辑
-├── question-detail.js      # 题目详情逻辑
-├── wrong-questions.js      # 错题集独立页逻辑
-├── login.js                # 登录页逻辑
-├── .github/                # GitHub Issue 模板与 CI 配置
-└── LICENSE                 # MIT 许可证
+├── pages/
+│   ├── index.html              # 主页面（SPA 入口）
+│   ├── login.html              # 登录/注册页
+│   ├── analysis.html           # 学习分析页
+│   ├── question-detail.html    # 题目详情页
+│   └── wrong-questions.html    # 错题集独立页
+├── css/
+│   ├── style.css               # 全局样式 + 设计系统变量
+│   ├── components.css          # 思维导图 / 阅读器 / 工具栏组件样式
+│   ├── quiz-styles.css         # 选择题模块样式
+│   ├── app-pages.css           # 首页 / 简答题 / 重点速记 样式
+│   ├── login.css               # 登录页样式
+│   ├── analysis.css            # 分析页样式
+│   └── question-detail.css     # 题目详情页样式
+├── js/
+│   ├── app.js                  # 主应用逻辑 + 路由 + 首页
+│   ├── app-nav.js              # 页面导航与认证控制
+│   ├── auth.js                 # 用户注册/登录/认证
+│   ├── mindmap.js              # 思维导图渲染引擎
+│   ├── data.js                 # 题库数据
+│   ├── questions.json          # 简答题数据
+│   ├── error-analyzer.js       # 错题智能分析
+│   ├── wrong-question-store.js # 错题存储与检索
+│   ├── analysis.js             # 学习分析页逻辑
+│   ├── question-detail.js      # 题目详情逻辑
+│   ├── wrong-questions.js      # 错题集独立页逻辑
+│   └── login.js                # 登录页逻辑
+├── content/
+│   ├── chapters/               # 第2-7章原文
+│   └── data/                   # 复习重点 / 简答题 / 思维导图数据
+├── .github/                    # GitHub Issue 模板
+├── README.md
+└── LICENSE
 ```
 
 ## 浏览器兼容性
