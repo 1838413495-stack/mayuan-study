@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错题本 - 马原复习系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app-pages.css">
+</head>
+<body>
+    <!-- 导航栏（由 JS 动态渲染） -->
+    <div id="navContainer"></div>
+
+    <main class="app-main">
+        <div class="page-header">
+            <h1 class="page-title">错题本</h1>
+            <p class="page-subtitle">管理你的错题，按艾宾浩斯曲线科学复习</p>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <!-- 筛选栏 -->
+        <div class="filter-bar">
+            <div class="filter-item">
+                <label>章节</label>
+                <select id="filterChapter">
+                    <option value="all">全部</option>
+                    <option value="哲学">哲学</option>
+                    <option value="政治经济学">政治经济学</option>
+                    <option value="科学社会主义">科学社会主义</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>错误类型</label>
+                <select id="filterErrorType">
+                    <option value="all">全部</option>
+                    <option value="conceptError">概念理解错误</option>
+                    <option value="confusionError">易混淆知识点</option>
+                    <option value="readingError">审题不仔细</option>
+                    <option value="knowledgeGap">知识盲区</option>
+                    <option value="carelessError">粗心疏忽</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>状态</label>
+                <select id="filterStatus">
+                    <option value="all">全部</option>
+                    <option value="pending">待复习</option>
+                    <option value="mastered">已掌握</option>
+                </select>
+            </div>
+            <div class="filter-action">
+                <button class="btn" id="btnNeedReview">仅看今日待复习</button>
+                <button class="btn btn-primary" id="btnStartReview">开始复习</button>
+            </div>
+        </div>
+
+        <!-- 错题列表 -->
+        <div class="wq-list" id="wqList"></div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="error-analyzer.js"></script>
+    <script src="wrong-question-store.js"></script>
+    <script src="app-nav.js"></script>
+    <script src="wrong-questions.js"></script>
+</body>
+</html>

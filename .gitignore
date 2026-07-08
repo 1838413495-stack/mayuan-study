@@ -1,0 +1,52 @@
+# ── 依赖 / 运行时 ──
+node_modules/
+
+# ── PDF / 大文件 ──
+*.pdf
+*.docx
+
+# ── 提取中间产物 ──
+*.txt
+ch*.md
+ch*_keys.md
+ch*_full.md
+*_output.md
+*_output.txt
+chapter*_output.txt
+
+# ── 个人临时笔记 ──
+马原期末重点梳理.md
+马原期末重点（严格版）.md
+马原简答题.md
+马原期末复习思维导图.md
+reading-report.md
+reader-comparison-report.md
+preview_output.txt
+ch1_full.txt
+ch3_full.txt
+ch4_full.txt
+ch5_full.txt
+ch6_ch7_raw.md
+两章完整内容.md
+第六章_第七章_提取内容.txt
+
+# ── 个人脚本 ──
+extract_*.py
+find_chapters.py
+scan_chapters.py
+inspect_pdf.py
+process_ch*.py
+
+# ── IDE / 配置 ──
+.vscode/
+.idea/
+.trae/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── 环境 ──
+.env
+.env.local

@@ -1,0 +1,431 @@
+/* 注册可动画的自定义属性 */
+@property --gradient-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* ========================================
+   学习分析页面样式
+   ======================================== */
+
+/* 图表卡片 —— 滚动渐入动画 */
+.chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.7s var(--ease-out-expo),
+        transform 0.7s var(--ease-out-expo),
+        box-shadow 0.3s var(--ease-smooth);
+}
+
+.chart-card.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 降级：无 JS 时直接显示 */
+@supports not (animation: none) {
+    .chart-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.chart-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.chart-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+/* 横向条形图 */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bar-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.bar-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    min-width: 120px;
+    flex-shrink: 0;
+}
+
+.bar-track {
+    flex: 1;
+    height: 28px;
+    background: var(--white-04);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: var(--radius-sm);
+    transition: width 0.8s var(--ease-out-expo);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 50px;
+    text-align: right;
+}
+
+/* 环形进度图 */
+.ring-chart-container {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.ring-chart-item {
+    text-align: center;
+}
+
+.ring-chart {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px;
+}
+
+.ring-chart svg {
+    transform: rotate(-90deg);
+}
+
+.ring-chart-bg {
+    fill: none;
+    stroke: var(--white-06);
+    stroke-width: 8;
+}
+
+.ring-chart-fill {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s var(--ease-out-expo);
+}
+
+.ring-chart-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.ring-chart-percent {
+    font-size: 24px;
+    font-weight: 800;
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.ring-chart-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.ring-chart-name {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* 建议卡片 —— 金属渐变边框（box-shadow 兼容 border-radius） */
+.recommendation-card {
+    background: var(--gold-08);
+    border: 1px solid var(--gold-20);
+    border-radius: var(--radius-xl);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
+}
+
+.recommendation-card:hover {
+    box-shadow: var(--shadow-glow-gold);
+    border-color: var(--gold-40);
+}
+
+.recommendation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.recommendation-icon {
+    font-size: 28px;
+}
+
+.recommendation-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent-gold);
+}
+
+.recommendation-list {
+    list-style: none;
+    padding: 0;
+}
+
+.recommendation-list li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    padding: 10px 0 10px 28px;
+    position: relative;
+    border-bottom: 1px solid var(--white-04);
+    transition: color 0.25s var(--ease-smooth);
+}
+
+.recommendation-list li:hover {
+    color: var(--text-primary);
+}
+
+.recommendation-list li:last-child {
+    border-bottom: none;
+}
+
+.recommendation-list li::before {
+    content: '💡';
+    position: absolute;
+    left: 0;
+    top: 10px;
+}
+
+/* 错误类型分布 - 彩色标签 */
+.error-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.error-type-card {
+    background: var(--white-03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.3s var(--ease-smooth);
+    cursor: pointer;
+}
+
+.error-type-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--white-15);
+    box-shadow: var(--shadow-sm);
+}
+
+.error-type-card:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+}
+
+.error-type-card:active {
+    transform: translateY(0);
+    transition-duration: 0.1s;
+}
+
+.error-type-icon {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.error-type-info {
+    flex: 1;
+}
+
+.error-type-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.error-type-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.error-type-percent {
+    font-size: 20px;
+    font-weight: 800;
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+}
+
+/* 章节掌握度 */
+.chapter-mastery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chapter-mastery-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chapter-mastery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chapter-mastery-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.chapter-mastery-stats {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.chapter-mastery-bar {
+    height: 8px;
+    background: var(--white-04);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.chapter-mastery-fill {
+    height: 100%;
+    border-radius: var(--radius-sm);
+    transition: width 0.8s var(--ease-out-expo);
+}
+
+/* 空状态 */
+.analysis-empty {
+    text-align: center;
+    padding: 80px 24px;
+    color: var(--text-tertiary);
+}
+
+.analysis-empty-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    opacity: 0.4;
+}
+
+.analysis-empty-text {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.analysis-empty-hint {
+    font-size: 13px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .chart-card {
+        padding: 24px 20px;
+    }
+
+    .bar-label {
+        min-width: 80px;
+        font-size: 13px;
+    }
+
+    .ring-chart-container {
+        gap: 16px;
+    }
+
+    .ring-chart {
+        width: 100px;
+        height: 100px;
+    }
+
+    .error-type-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   新增组件：可动画环形渐变边框
+   ======================================== */
+.animated-ring-border {
+    --gradient-angle: 0deg;
+    position: relative;
+    isolation: isolate;
+}
+
+.animated-ring-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--gradient-angle),
+        transparent 0%,
+        var(--accent-gold) 25%,
+        var(--accent-red) 50%,
+        transparent 75%
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    animation: ring-spin 6s linear infinite;
+}
+
+@keyframes ring-spin {
+    to { --gradient-angle: 360deg; }
+}

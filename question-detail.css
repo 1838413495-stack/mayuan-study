@@ -1,0 +1,507 @@
+/* 错题详情页面样式 */
+
+.back-link {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.3s var(--ease-smooth);
+}
+
+.back-link:hover {
+    color: var(--accent-gold);
+}
+
+.back-link:active {
+    color: var(--accent-gold);
+    opacity: 0.8;
+}
+
+/* 详情卡片 */
+.detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.detail-card-header {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* 题目展示 */
+.detail-question-text {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+    font-weight: 500;
+}
+
+.detail-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.detail-option {
+    background: var(--white-03);
+    border: 2px solid var(--white-08);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.3s var(--ease-smooth);
+}
+
+.detail-option.correct {
+    border-color: var(--green-50);
+    background: var(--green-08);
+}
+
+.detail-option.wrong {
+    border-color: var(--red-50);
+    background: var(--red-08);
+}
+
+.detail-option.selectable {
+    cursor: pointer;
+}
+
+.detail-option.selectable:hover {
+    border-color: var(--gold-40);
+    background: var(--gold-06);
+}
+
+.detail-option.selectable:active {
+    border-color: var(--gold-50);
+    background: var(--gold-12);
+}
+
+.detail-option.selectable.selected {
+    border-color: var(--gold-60);
+    background: var(--gold-10);
+}
+
+.detail-option-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    min-width: 28px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white-06);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.detail-option.correct .detail-option-label {
+    background: var(--green-20);
+    color: #4caf7d;
+}
+
+.detail-option.wrong .detail-option-label {
+    background: var(--red-20);
+    color: var(--accent-red);
+}
+
+.detail-option-text {
+    font-size: 15px;
+    color: var(--text-primary);
+    line-height: 1.7;
+    flex: 1;
+}
+
+.detail-option-mark {
+    font-size: 13px;
+    font-weight: 600;
+    align-self: center;
+    white-space: nowrap;
+}
+
+.detail-option.correct .detail-option-mark {
+    color: #4caf7d;
+}
+
+.detail-option.wrong .detail-option-mark {
+    color: var(--accent-red);
+}
+
+/* 答案对比 */
+.answer-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.answer-box {
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+}
+
+.answer-box.wrong {
+    background: var(--red-08);
+    border: 1px solid var(--red-30);
+}
+
+.answer-box.correct {
+    background: var(--green-08);
+    border: 1px solid var(--green-30);
+}
+
+.answer-box-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.answer-box-value {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--font-serif);
+}
+
+.answer-box.wrong .answer-box-value { color: var(--accent-red); }
+.answer-box.correct .answer-box-value { color: #4caf7d; }
+
+/* 解析 */
+.explanation-box {
+    background: var(--white-03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.explanation-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+}
+
+.explanation-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* AI 错误分析面板 */
+.analysis-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.analysis-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.analysis-icon {
+    font-size: 24px;
+}
+
+.analysis-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.analysis-confidence {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.analysis-section {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.analysis-section:last-child {
+    border-bottom: none;
+}
+
+.analysis-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.analysis-section-content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+.analysis-suggestions {
+    list-style: none;
+    padding: 0;
+}
+
+.analysis-suggestions li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    padding: 8px 0 8px 24px;
+    position: relative;
+}
+
+.analysis-suggestions li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+    font-weight: 700;
+}
+
+/* 复习模式 */
+.review-mode {
+    background: linear-gradient(135deg, var(--red-08), var(--bg-card));
+    border: 1px solid var(--red-30);
+    border-radius: var(--radius-xl);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+
+.review-mode-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-red);
+    margin-bottom: 16px;
+}
+
+.review-mode-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.review-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.review-result {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    font-size: 15px;
+    font-weight: 600;
+    display: none;
+}
+
+.review-result.show {
+    display: block;
+    animation: fadeIn 0.4s var(--ease-smooth);
+}
+
+.review-result.correct {
+    background: var(--green-12);
+    border: 1px solid var(--green-40);
+    color: #4caf7d;
+}
+
+.review-result.wrong {
+    background: var(--red-12);
+    border: 1px solid var(--red-40);
+    color: var(--accent-red);
+}
+
+/* 标签管理 */
+.tags-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+}
+
+.tags-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.tags-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.tag-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-12);
+    color: var(--accent-gold);
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tag-remove {
+    cursor: pointer;
+    opacity: 0.6;
+    font-size: 14px;
+    line-height: 1;
+    transition: opacity 0.2s var(--ease-smooth);
+}
+
+.tag-remove:hover {
+    opacity: 1;
+}
+
+.tag-remove:active {
+    opacity: 0.4;
+}
+
+.tag-add-form {
+    display: flex;
+    gap: 8px;
+}
+
+.tag-add-form input {
+    background: var(--white-04);
+    border: 1px solid var(--white-10);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    color: var(--text-primary);
+    font-size: 13px;
+    flex: 1;
+    max-width: 200px;
+}
+
+.tag-add-form input:focus {
+    outline: none;
+    border-color: var(--gold-40);
+}
+
+.tag-add-form button {
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    color: var(--btn-text);
+    padding: 8px 16px;
+    border-radius: var(--btn-radius);
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--btn-transition);
+}
+
+.tag-add-form button:hover {
+    background: var(--btn-bg-hover);
+}
+
+.tag-add-form button:active {
+    background: var(--btn-bg-active);
+    transform: scale(0.97);
+}
+
+/* 底部操作 */
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.detail-actions-left,
+.detail-actions-right {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* 复习历史 */
+.review-history {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+}
+
+.review-history-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.review-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.review-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--white-02);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.review-history-result {
+    font-weight: 600;
+}
+
+.review-history-result.correct { color: #4caf7d; }
+.review-history-result.wrong { color: var(--accent-red); }
+
+.review-history-empty {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    text-align: center;
+    padding: 20px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .detail-card,
+    .analysis-section,
+    .tags-section,
+    .review-history {
+        padding: 24px 20px;
+    }
+
+    .answer-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-header,
+    .analysis-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
