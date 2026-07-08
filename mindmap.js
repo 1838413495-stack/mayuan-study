@@ -700,7 +700,7 @@
         initToolbar();
         initInteraction();
 
-        fetchWithTimeout('马原期末复习思维导图.md', FETCH_TIMEOUT_MS)
+        fetchWithTimeout('content/data/马原期末复习思维导图.md', FETCH_TIMEOUT_MS)
             .then(r => { if (!r.ok) throw new Error('加载失败'); return r.text(); })
             .then(md => {
                 treeData = parseMarkdown(md);
